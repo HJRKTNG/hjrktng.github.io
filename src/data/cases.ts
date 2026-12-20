@@ -384,6 +384,14 @@ export const cases: CaseStudy[] = [
         { src: '/media/waza-stage.webp', alt: { ja: 'Macアプリの3D表示の画面（中間発表の7枚目）', en: 'The 3D view of the Mac app (midterm slide 7)' }, shape: 'wide' },
       ],
       caption: { ja: 'スマートフォン2台で撮影した映像（白黒に加工）と、復元した3Dの手を、同じ時刻で再生しています。映像の線は、3Dの関節を元の映像に重ねたものです。3Dの形と位置は推定値で、実際の手との差は未測定です。', en: 'Hands filmed with two phones (shown in black and white) and the 3D hands rebuilt from them, playing in sync. The lines on the video are the 3D joints projected back onto it. The 3D is an estimate; its error against the real hands has not been measured.' },
+      film: {
+        id: 'waza-movie',
+        src: '/media/waza-film.mp4',
+        poster: '/media/waza-film.webp',
+        title: { ja: '紹介動画（70秒・音あり）', en: 'Introduction film (70 seconds, with sound)' },
+        alt: { ja: 'WAZA Annotator の紹介動画。コーヒーとあやとりを例に、撮影、手順書、3Dの手、お手本との見比べを順に見せる', en: 'WAZA Annotator introduction film: filming, the manual, the 3D hands and the comparison with a model, using coffee and string figures' },
+        caption: { ja: 'コーヒーとあやとりを例に、撮影から手順書、3Dの手、お手本との見比べまでを紹介します。人と部屋は主に3DCGで、手元の一部は実際に撮影した映像です。3Dの手と押す強さは推定です。', en: 'From filming to the manual, the 3D hands and the comparison with a model, shown with coffee and string figures. The people and rooms are mostly 3DCG; some close-ups of hands are real footage. The 3D hands and the pressing force are estimates.' },
+      },
     },
   },
 
