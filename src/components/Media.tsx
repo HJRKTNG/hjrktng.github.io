@@ -4,7 +4,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useLang } from '../i18n'
 import type { L } from '../i18n'
-import type { CaseStudy, Clip, Shot } from '../data/site'
+import type { CaseStudy, Clip, Film as FilmData, Shot } from '../data/site'
 import { ui } from '../data/site'
 import { ChargeDiagram } from './Figure'
 import type { ViewName } from '../three/HandsView'
@@ -294,6 +294,23 @@ function Motion({ clip, app, onOpen }: { clip: Clip; app?: Shot; onOpen: (s: Sho
         </button>
       )}
     </>
+  )
+}
+
+/** 音つきの映像。押すまで読み込まず、再生の操作はブラウザのものを使う */
+export function Film({ film }: { film: FilmData }) {
+  const { t } = useLang()
+  return (
+    <figure id={film.id} className="film">
+      <p className="film-title">{t(film.title)}</p>
+      <video src={film.src} poster={film.poster} controls playsInline preload="none" width={1920} height={1080} aria-label={t(film.alt)} />
+      <figcaption className="media-cap">
+        {t(film.caption)}{' '}
+        <a href={film.src} target="_blank" rel="noopener noreferrer" className="link">
+          {t(ui.case.film)}
+        </a>
+      </figcaption>
+    </figure>
   )
 }
 

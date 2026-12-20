@@ -503,6 +503,12 @@ a.link:hover { color: var(--accent-ink); }
 
 .media-cap { margin-top: 14px; font-size: 13.5px; line-height: 1.75; color: var(--sub); }
 
+/* 音つきで最後まで見る映像 */
+.film { margin: 44px 0 0; max-width: 960px; }
+.film-title { margin: 0 0 14px; font-size: 18px; font-weight: 900; line-height: 1.5; }
+.film .link { display: inline-block; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #0b0b0b; }
+
 .lightbox { padding: 0; border: 0; background: transparent; max-width: min(96vw, 1400px); max-height: 94vh; }
 .lightbox::backdrop { background: rgba(10, 10, 10, 0.84); }
 .lightbox figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }

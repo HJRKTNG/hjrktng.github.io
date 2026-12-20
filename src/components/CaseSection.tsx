@@ -5,7 +5,7 @@ import type { CaseStudy } from '../data/site'
 import { ui } from '../data/site'
 import { Figure } from './Figure'
 import { Flow } from './Flow'
-import { Media } from './Media'
+import { Film, Media } from './Media'
 
 export function CaseSection({ c }: { c: CaseStudy }) {
   const { t } = useLang()
@@ -50,6 +50,7 @@ export function CaseSection({ c }: { c: CaseStudy }) {
           {c.media.kind !== 'none' && (
             <div className="case-media">
               <Media c={c} />
+              {c.media.film && <Film film={c.media.film} />}
             </div>
           )}
           {!split && <Flow c={c} />}

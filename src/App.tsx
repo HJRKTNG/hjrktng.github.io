@@ -12,10 +12,11 @@ import { cases } from './data/site'
 const Mascot = lazy(() => import('./three/Mascot'))
 
 function Page() {
-  // 「#goun-fes」のような URL で開いたとき、描画のあとで該当の区画へ移る
+  // 「#goun-fes」のような URL で開いたとき、描画のあとで該当の区画へ移る。
+  // 長いページを上から送ると着くまでに数秒かかるので、送る動きは付けない
   useEffect(() => {
     const id = decodeURIComponent(location.hash.slice(1))
-    if (id) document.getElementById(id)?.scrollIntoView()
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
   }, [])
   return (
     <>

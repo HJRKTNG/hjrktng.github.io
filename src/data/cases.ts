@@ -501,7 +501,7 @@ export const cases: CaseStudy[] = [
     media: {
       kind: 'video',
       video: {
-        src: '/media/cliff-play.mp4',
+        src: '/media/cliff-loop.mp4',
         poster: '/media/cliff-play.webp',
         alt: { ja: '開発中のビルドで対戦している映像（音なし）', en: 'Gameplay of the current build (no sound)' },
       },
@@ -512,6 +512,15 @@ export const cases: CaseStudy[] = [
         { src: '/media/cliff-s4-snow.webp', alt: { ja: '雪の街で、川の上を低く飛ぶ場面', en: 'Flying low over a river in the snowy city' }, shape: 'wide' },
       ],
       caption: { ja: 'こちらは実際のプレイ映像です。2026年12月17日に、開発中のビルドをiPadで録画しました（音なし）。4枚の画像も同じ録画の場面です。', en: 'Real gameplay of the development build, recorded on iPad on 17 December 2026 (no sound). The four stills come from the same recording.' },
+      // src は応募書類のPDFからも直接開かれるので、名前を変えない
+      film: {
+        id: 'cliff-aces-movie',
+        src: '/media/cliff-play.mp4',
+        poster: '/media/cliff-film.webp',
+        title: { ja: 'プレイ映像（54秒・音あり）', en: 'Gameplay film (54 seconds, with sound)' },
+        alt: { ja: 'Cliff Aces のプレイ映像。対戦、機体ごとの技、街と天気、タイムアタックを順に紹介する', en: 'Cliff Aces gameplay film: a match, each aircraft’s skill, cities and weather, and time attack' },
+        caption: { ja: '対戦の流れ、機体ごとの技、街と天気の違い、タイムアタックを1本にまとめました。2026年11月と12月に、開発中のビルドをiPadで録画しました。', en: 'A match, each aircraft’s skill, the cities and weather, and time attack in one film. Recorded on iPad from development builds in November and December 2026.' },
+      },
     },
   },
 

@@ -81,6 +81,16 @@ export interface Clip {
   note?: L
 }
 
+/** 音つきで最後まで見る映像。id を付けた場所に置くので、「#id」のURLで直接開ける */
+export interface Film {
+  id: string
+  src: string
+  poster: string
+  title: L
+  alt: L
+  caption: L
+}
+
 export interface Media {
   kind: MediaKind
   /** phones: 並べる画面 / video: 場面の画像 / devices: [PCの画面, スマホの画面] / hands: 元のアプリの画面 */
@@ -91,6 +101,7 @@ export interface Media {
   inset?: Shot
   video?: Clip
   caption?: L
+  film?: Film
 }
 
 /* ═══════════════ 基本情報 ═══════════════ */
@@ -302,6 +313,7 @@ export const ui = {
     drag: { ja: 'ドラッグで回転できます', en: 'Drag to rotate' } as L,
     pause: { ja: '映像を停止する', en: 'Pause video' } as L,
     play: { ja: '映像を再生する', en: 'Play video' } as L,
+    film: { ja: '映像だけを開く', en: 'Open the video on its own' } as L,
     admin: { ja: '運営の管理画面', en: 'Admin screen' } as L,
     app: { ja: '実際のMacアプリの画面', en: 'The Mac app’s actual view' } as L,
     open: { ja: '拡大して表示', en: 'Enlarge' } as L,
