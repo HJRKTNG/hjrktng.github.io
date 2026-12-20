@@ -1,49 +1,45 @@
+import { lazy, Suspense, useEffect } from 'react'
 import { LanguageProvider } from './i18n'
-import { Navbar } from './components/layout/Navbar'
-import { Footer } from './components/layout/Footer'
-import { MachineColumn } from './components/machine/MachineColumn'
-import { HeroSection } from './components/machine/HeroSection'
-import { UnitSection } from './components/machine/UnitSection'
-import { TestBench } from './components/machine/TestBench'
-import { DepthGauge } from './components/machine/DepthGauge'
-import { FilmGrain } from './components/machine/FilmGrain'
-import { ScrollSnap } from './components/machine/ScrollSnap'
-import { SpecSheet } from './components/sections/SpecSheet'
-import { ContactPlate } from './components/sections/ContactPlate'
-import { stages } from './data/machine'
+import { Nav } from './components/Nav'
+import { Hero } from './components/Hero'
+import { WorkIndex } from './components/WorkIndex'
+import { CaseSection } from './components/CaseSection'
+import { About } from './components/About'
+import { Contact } from './components/Contact'
+import { cases } from './data/site'
+
+// マスコットの3Dは、最初の表示のあとで読み込む
+const Mascot = lazy(() => import('./three/Mascot'))
+
+function Page() {
+  // 「#goun-fes」のような URL で開いたとき、描画のあとで該当の区画へ移る
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1))
+    if (id) document.getElementById(id)?.scrollIntoView()
+  }, [])
+  return (
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <WorkIndex />
+        {cases.map(c => (
+          <CaseSection key={c.id} c={c} />
+        ))}
+        <About />
+        <Contact />
+      </main>
+      <Suspense fallback={null}>
+        <Mascot />
+      </Suspense>
+    </>
+  )
+}
 
 function App() {
-  const [gates, conduit, escapement, splitter, origin] = stages
-
   return (
     <LanguageProvider>
-      <Navbar />
-      <main>
-        {/* ── 機構区間: 1本のカラムを降りていく ── */}
-        <div id="machine-region" className="relative">
-          <MachineColumn regionId="machine-region" />
-          <DepthGauge regionId="machine-region" />
-          <ScrollSnap regionId="machine-region" />
-
-          <div className="relative z-10">
-            <HeroSection />
-            <UnitSection stage={gates} />
-            <TestBench />
-            <UnitSection stage={conduit} />
-            <UnitSection stage={escapement} />
-            <UnitSection stage={splitter} />
-            <UnitSection stage={origin} />
-          </div>
-        </div>
-
-        {/* ── 仕様書区間 ── */}
-        <div className="relative z-10">
-          <SpecSheet />
-          <ContactPlate />
-        </div>
-      </main>
-      <Footer />
-      <FilmGrain />
+      <Page />
     </LanguageProvider>
   )
 }
